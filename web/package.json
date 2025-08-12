@@ -1,0 +1,21 @@
+{
+     "name": "sector7-web",
+     "version": "1.0.0",
+     "description": "Frontend for Sector7 gaming platform",
+     "main": "index.html",
+     "scripts": {
+          "start": "python -m http.server 3000",
+          "dev": "python -m http.server 3000",
+          "build": "echo 'No build step needed for static HTML'"
+     },
+     "keywords": [
+          "blockchain",
+          "gaming",
+          "frontend",
+          "web3"
+     ],
+     "author": "",
+     "license": "MIT",
+     "devDependencies": {},
+     "dependencies": {}
+}

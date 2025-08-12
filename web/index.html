@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+     <head>
+          <meta charset="UTF-8" />
+          <meta
+               name="viewport"
+               content="width=device-width, initial-scale=1.0"
+          />
+          <title>Sector7 Gaming Platform</title>
+          <link rel="stylesheet" href="css/style.css" />
+          <link
+               href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+               rel="stylesheet"
+          />
+          <link
+               rel="stylesheet"
+               href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+          />
+     </head>
+     <body>
+          <div class="container">
+               <!-- Header -->
+               <header class="header">
+                    <div class="header-content">
+                         <div class="logo">
+                              <i class="fas fa-gamepad"></i>
+                              <h1>Sector7</h1>
+                         </div>
+                         <nav class="nav">
+                              <button
+                                   class="nav-btn active"
+                                   data-tab="purchase"
+                              >
+                                   Buy GT
+                              </button>
+                              <button class="nav-btn" data-tab="match">
+                                   Matches
+                              </button>
+                              <button class="nav-btn" data-tab="balance">
+                                   Balance
+                              </button>
+                              <button class="nav-btn" data-tab="leaderboard">
+                                   Leaderboard
+                              </button>
+                         </nav>
+                         <div class="wallet-info">
+                              <span
+                                   id="wallet-status"
+                                   class="wallet-status disconnected"
+                              >
+                                   <i class="fas fa-wallet"></i>
+                                   Not Connected
+                              </span>
+                         </div>
+                    </div>
+               </header>
+
+               <!-- Main Content -->
+               <main class="main-content">
+                    <!-- Purchase Tab -->
+                    <div id="purchase-tab" class="tab-content active">
+                         <div class="tab-header">
+                              <h2>
+                                   <i class="fas fa-coins"></i> Buy GameToken
+                                   (GT) with USDT
+                              </h2>
+                              <p>Convert your USDT to GT tokens for gaming</p>
+                         </div>
+
+                         <div class="content-grid">
+                              <div class="card">
+                                   <h3>Current Rates</h3>
+                                   <div class="rate-info">
+                                        <div class="rate-item">
+                                             <span class="label"
+                                                  >Conversion Rate:</span
+                                             >
+                                             <span
+                                                  id="conversion-rate"
+                                                  class="value"
+                                                  >Loading...</span
+                                             >
+                                        </div>
+                                        <div class="rate-item">
+                                             <span class="label"
+                                                  >USDT Balance:</span
+                                             >
+                                             <span
+                                                  id="usdt-balance"
+                                                  class="value"
+                                                  >Loading...</span
+                                             >
+                                        </div>
+                                   </div>
+                                   <button
+                                        id="refresh-rates"
+                                        class="btn btn-secondary"
+                                   >
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                        Rates
+                                   </button>
+                              </div>
+
+                              <div class="card">
+                                   <h3>Purchase GT</h3>
+                                   <form id="purchase-form" class="form">
+                                        <div class="form-group">
+                                             <label for="usdt-amount"
+                                                  >USDT Amount</label
+                                             >
+                                             <input
+                                                  type="number"
+                                                  id="usdt-amount"
+                                                  name="usdt-amount"
+                                                  step="0.000001"
+                                                  min="0.000001"
+                                                  placeholder="0.00"
+                                                  required
+                                             />
+                                        </div>
+                                        <div class="form-group">
+                                             <label for="user-address"
+                                                  >Your Address</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="user-address"
+                                                  name="user-address"
+                                                  placeholder="0x..."
+                                                  required
+                                             />
+                                             <button
+                                                  type="button"
+                                                  id="connect-wallet"
+                                                  class="btn btn-outline"
+                                             >
+                                                  <i class="fas fa-link"></i>
+                                                  Connect Wallet
+                                             </button>
+                                        </div>
+                                        <div class="form-group">
+                                             <label>Expected GT:</label>
+                                             <div
+                                                  id="expected-gt"
+                                                  class="expected-amount"
+                                             >
+                                                  Enter USDT amount
+                                             </div>
+                                        </div>
+                                        <button
+                                             type="submit"
+                                             class="btn btn-primary"
+                                        >
+                                             <i
+                                                  class="fas fa-shopping-cart"
+                                             ></i>
+                                             Buy GT
+                                        </button>
+                                   </form>
+                              </div>
+                         </div>
+                    </div>
+
+                    <!-- Match Tab -->
+                    <div id="match-tab" class="tab-content">
+                         <div class="tab-header">
+                              <h2>
+                                   <i class="fas fa-trophy"></i> Gaming Matches
+                              </h2>
+                              <p>Create, join, and manage gaming matches</p>
+                         </div>
+
+                         <div class="content-grid">
+                              <div class="card">
+                                   <h3>Create New Match</h3>
+                                   <form id="create-match-form" class="form">
+                                        <div class="form-group">
+                                             <label for="match-id"
+                                                  >Match ID (Optional)</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="match-id"
+                                                  name="match-id"
+                                                  placeholder="Auto-generated if empty"
+                                             />
+                                        </div>
+                                        <div class="form-group">
+                                             <label for="player1"
+                                                  >Player 1 Address</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="player1"
+                                                  name="player1"
+                                                  placeholder="0x..."
+                                                  required
+                                             />
+                                        </div>
+                                        <div class="form-group">
+                                             <label for="player2"
+                                                  >Player 2 Address</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="player2"
+                                                  name="player2"
+                                                  placeholder="0x..."
+                                                  required
+                                             />
+                                        </div>
+                                        <div class="form-group">
+                                             <label for="stake-amount"
+                                                  >Stake Amount (GT)</label
+                                             >
+                                             <input
+                                                  type="number"
+                                                  id="stake-amount"
+                                                  name="stake-amount"
+                                                  step="0.000001"
+                                                  min="0.000001"
+                                                  placeholder="100.0"
+                                                  required
+                                             />
+                                        </div>
+                                        <button
+                                             type="submit"
+                                             class="btn btn-primary"
+                                        >
+                                             <i class="fas fa-plus"></i> Create
+                                             Match
+                                        </button>
+                                   </form>
+                              </div>
+
+                              <div class="card">
+                                   <h3>Match Actions</h3>
+                                   <form id="match-actions-form" class="form">
+                                        <div class="form-group">
+                                             <label for="action-match-id"
+                                                  >Match ID</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="action-match-id"
+                                                  name="action-match-id"
+                                                  placeholder="0x..."
+                                                  required
+                                             />
+                                        </div>
+                                        <div class="form-group">
+                                             <label for="player-address"
+                                                  >Your Address</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="player-address"
+                                                  name="player-address"
+                                                  placeholder="0x..."
+                                                  required
+                                             />
+                                        </div>
+                                        <div class="form-group">
+                                             <label for="winner-address"
+                                                  >Winner Address (for
+                                                  result)</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="winner-address"
+                                                  name="winner-address"
+                                                  placeholder="0x..."
+                                             />
+                                        </div>
+                                        <div class="action-buttons">
+                                             <button
+                                                  type="button"
+                                                  id="stake-btn"
+                                                  class="btn btn-secondary"
+                                             >
+                                                  <i class="fas fa-lock"></i>
+                                                  Stake
+                                             </button>
+                                             <button
+                                                  type="button"
+                                                  id="commit-result-btn"
+                                                  class="btn btn-success"
+                                             >
+                                                  <i
+                                                       class="fas fa-flag-checkered"
+                                                  ></i>
+                                                  Commit Result
+                                             </button>
+                                             <button
+                                                  type="button"
+                                                  id="refund-btn"
+                                                  class="btn btn-warning"
+                                             >
+                                                  <i class="fas fa-undo"></i>
+                                                  Refund
+                                             </button>
+                                        </div>
+                                   </form>
+                              </div>
+
+                              <div class="card">
+                                   <h3>Match Status</h3>
+                                   <div id="match-status" class="match-status">
+                                        <p>Enter a Match ID to view status</p>
+                                   </div>
+                                   <button
+                                        id="check-status-btn"
+                                        class="btn btn-outline"
+                                   >
+                                        <i class="fas fa-search"></i> Check
+                                        Status
+                                   </button>
+                              </div>
+                         </div>
+                    </div>
+
+                    <!-- Balance Tab -->
+                    <div id="balance-tab" class="tab-content">
+                         <div class="tab-header">
+                              <h2>
+                                   <i class="fas fa-balance-scale"></i> Token
+                                   Balances
+                              </h2>
+                              <p>
+                                   Check your GT token balances and platform
+                                   information
+                              </p>
+                         </div>
+
+                         <div class="content-grid">
+                              <div class="card">
+                                   <h3>Check Balance</h3>
+                                   <form id="balance-form" class="form">
+                                        <div class="form-group">
+                                             <label for="balance-address"
+                                                  >Address</label
+                                             >
+                                             <input
+                                                  type="text"
+                                                  id="balance-address"
+                                                  name="balance-address"
+                                                  placeholder="0x..."
+                                                  required
+                                             />
+                                        </div>
+                                        <button
+                                             type="submit"
+                                             class="btn btn-primary"
+                                        >
+                                             <i class="fas fa-search"></i> Check
+                                             Balance
+                                        </button>
+                                   </form>
+                                   <div
+                                        id="balance-result"
+                                        class="balance-result"
+                                   >
+                                        <p>Enter an address to check balance</p>
+                                   </div>
+                              </div>
+
+                              <div class="card">
+                                   <h3>Platform Info</h3>
+                                   <div
+                                        id="platform-info"
+                                        class="platform-info"
+                                   >
+                                        <div class="info-item">
+                                             <span class="label">Network:</span>
+                                             <span
+                                                  id="network-name"
+                                                  class="value"
+                                                  >Loading...</span
+                                             >
+                                        </div>
+                                        <div class="info-item">
+                                             <span class="label"
+                                                  >Total GT Supply:</span
+                                             >
+                                             <span
+                                                  id="total-supply"
+                                                  class="value"
+                                                  >Loading...</span
+                                             >
+                                        </div>
+                                        <div class="info-item">
+                                             <span class="label"
+                                                  >Token Store USDT:</span
+                                             >
+                                             <span id="store-usdt" class="value"
+                                                  >Loading...</span
+                                             >
+                                        </div>
+                                   </div>
+                                   <button
+                                        id="refresh-info-btn"
+                                        class="btn btn-secondary"
+                                   >
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                        Info
+                                   </button>
+                              </div>
+                         </div>
+                    </div>
+
+                    <!-- Leaderboard Tab -->
+                    <div id="leaderboard-tab" class="tab-content">
+                         <div class="tab-header">
+                              <h2><i class="fas fa-medal"></i> Leaderboard</h2>
+                              <p>Top players by GT won and matches played</p>
+                         </div>
+
+                         <div class="content-grid">
+                              <div class="card">
+                                   <h3>Top Winners</h3>
+                                   <div
+                                        id="leaderboard-content"
+                                        class="leaderboard-content"
+                                   >
+                                        <div class="loading">
+                                             Loading leaderboard...
+                                        </div>
+                                   </div>
+                                   <button
+                                        id="refresh-leaderboard-btn"
+                                        class="btn btn-secondary"
+                                   >
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                   </button>
+                              </div>
+
+                              <div class="card">
+                                   <h3>Recent Events</h3>
+                                   <div
+                                        id="recent-events"
+                                        class="recent-events"
+                                   >
+                                        <div class="loading">
+                                             Loading events...
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </main>
+
+               <!-- Notifications -->
+               <div id="notifications" class="notifications"></div>
+
+               <!-- Loading Overlay -->
+               <div id="loading-overlay" class="loading-overlay hidden">
+                    <div class="loading-spinner">
+                         <i class="fas fa-spinner fa-spin"></i>
+                         <p>Processing...</p>
+                    </div>
+               </div>
+          </div>
+
+          <!-- Scripts -->
+          <script src="js/api.js"></script>
+          <script src="js/wallet.js"></script>
+          <script src="js/app.js"></script>
+     </body>
+</html>

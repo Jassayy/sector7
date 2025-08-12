@@ -1,0 +1,50 @@
+{
+     "name": "sector7",
+     "version": "1.0.0",
+     "description": "Sector7 Gaming Platform - Complete blockchain gaming solution with smart contracts, API, frontend, and leaderboard",
+     "main": "index.js",
+     "scripts": {
+          "install:all": "npm install && cd contracts && npm install && cd ../api && npm install && cd ../tools && npm install",
+          "compile": "cd contracts && npm run compile",
+          "test": "cd contracts && npm test",
+          "deploy:localhost": "cd contracts && npm run deploy:localhost",
+          "deploy:goerli": "cd contracts && npm run deploy:goerli",
+          "deploy:mainnet": "cd contracts && npm run deploy:mainnet",
+          "start:api": "cd api && npm start",
+          "start:api:dev": "cd api && npm run dev",
+          "start:frontend": "cd web && npm start",
+          "start:leaderboard": "cd tools && npm start",
+          "start:leaderboard:dev": "cd tools && npm run dev",
+          "start:all": "concurrently \"npm run start:api\" \"npm run start:frontend\" \"npm run start:leaderboard\"",
+          "start:dev": "concurrently \"npm run start:api:dev\" \"npm run start:frontend\" \"npm run start:leaderboard:dev\"",
+          "build": "cd contracts && npm run compile",
+          "clean": "cd contracts && npm run clean"
+     },
+     "keywords": [
+          "blockchain",
+          "gaming",
+          "ethereum",
+          "solidity",
+          "smart-contracts",
+          "web3",
+          "defi",
+          "gaming-platform"
+     ],
+     "author": "Sector7 Team",
+     "license": "MIT",
+     "devDependencies": {
+          "concurrently": "^8.2.2"
+     },
+     "engines": {
+          "node": ">=16.0.0",
+          "npm": ">=8.0.0"
+     },
+     "repository": {
+          "type": "git",
+          "url": "https://github.com/yourusername/sector7.git"
+     },
+     "bugs": {
+          "url": "https://github.com/yourusername/sector7/issues"
+     },
+     "homepage": "https://github.com/yourusername/sector7#readme"
+}
