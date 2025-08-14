@@ -1,0 +1,24 @@
+{
+     "name": "sector7-game-ui",
+     "version": "1.0.0",
+     "description": "Game UI components for Sector7 Gaming Platform",
+     "main": "index.js",
+     "scripts": {
+          "start": "python3 -m http.server 8080",
+          "start:python": "python -m http.server 8080",
+          "start:node": "npx http-server -p 8080",
+          "dev": "npx live-server --port=8080"
+     },
+     "keywords": [
+          "gaming",
+          "blockchain",
+          "ui",
+          "tictactoe"
+     ],
+     "author": "Sector7 Team",
+     "license": "MIT",
+     "devDependencies": {
+          "http-server": "^14.1.1",
+          "live-server": "^1.2.2"
+     }
+}

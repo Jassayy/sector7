@@ -46,5 +46,8 @@
      "bugs": {
           "url": "https://github.com/yourusername/sector7/issues"
      },
-     "homepage": "https://github.com/yourusername/sector7#readme"
+     "homepage": "https://github.com/yourusername/sector7#readme",
+     "dependencies": {
+          "ws": "^8.18.3"
+     }
 }

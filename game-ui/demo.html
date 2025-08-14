@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+     <head>
+          <meta charset="UTF-8" />
+          <meta
+               name="viewport"
+               content="width=device-width, initial-scale=1.0"
+          />
+          <title>Tic-Tac-Toe Game Demo</title>
+          <link rel="stylesheet" href="tictactoe.css" />
+          <link
+               href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+               rel="stylesheet"
+          />
+     </head>
+     <body>
+          <div class="container">
+               <header class="header">
+                    <div class="header-content">
+                         <div class="logo">
+                              <h1>🎮 Tic-Tac-Toe Demo</h1>
+                         </div>
+                         <div class="wallet-info">
+                              <input
+                                   type="text"
+                                   id="wallet-address"
+                                   placeholder="Enter wallet address (e.g., 0x1234...)"
+                                   style="
+                                        padding: 8px;
+                                        margin-right: 10px;
+                                        width: 300px;
+                                   "
+                              />
+                              <button
+                                   id="connect-wallet"
+                                   class="btn btn-primary"
+                              >
+                                   Connect Wallet
+                              </button>
+                         </div>
+                    </div>
+               </header>
+
+               <main class="main-content">
+                    <div id="game-container">
+                         <!-- Game will be rendered here -->
+                    </div>
+               </main>
+          </div>
+
+          <script src="tictactoe.js"></script>
+          <script>
+               // Mock WebSocket for demo purposes
+               class MockWebSocket {
+                    constructor() {
+                         this.readyState = 1; // OPEN
+                         this.messageHandlers = [];
+                         this.connected = false;
+                    }
+
+                    send(message) {
+                         const data = JSON.parse(message);
+                         console.log("Mock WebSocket sent:", data);
+
+                         // Simulate responses based on message type
+                         setTimeout(() => {
+                              this.simulateResponse(data);
+                         }, 500);
+                    }
+
+                    simulateResponse(data) {
+                         switch (data.type) {
+                              case "connect_wallet":
+                                   this.triggerMessage({
+                                        type: "wallet_connected",
+                                        payload: {
+                                             playerAddress:
+                                                  data.payload.playerAddress,
+                                             message: "Wallet connected successfully",
+                                        },
+                                   });
+                                   break;
+
+                              case "join_matchmaking":
+                                   // Simulate finding a match after 2 seconds
+                                   setTimeout(() => {
+                                        this.triggerMessage({
+                                             type: "match_created",
+                                             payload: {
+                                                  matchId:
+                                                       "demo_match_" +
+                                                       Date.now(),
+                                                  player1: data.payload
+                                                       .playerAddress,
+                                                  player2:
+                                                       "0xOpponent" +
+                                                       Math.random()
+                                                            .toString(36)
+                                                            .substr(2, 9),
+                                                  stake: data.payload.stake,
+                                                  gameType:
+                                                       data.payload.gameType,
+                                             },
+                                        });
+                                   }, 2000);
+                                   break;
+
+                              case "stake_tokens":
+                                   // Simulate successful staking
+                                   setTimeout(() => {
+                                        this.triggerMessage({
+                                             type: "game_starting",
+                                             payload: {
+                                                  matchId: data.payload.matchId,
+                                                  message: "Both players have staked! Game is starting...",
+                                                  gameType: "tictactoe",
+                                             },
+                                        });
+                                   }, 1000);
+                                   break;
+
+                              case "make_move":
+                                   // Get current board state or create new one
+                                   let currentBoard = window.gameUI
+                                        ? window.gameUI.getCurrentBoard()
+                                        : Array(9).fill("");
+
+                                   // Make the player's move
+                                   currentBoard[data.payload.position] = "X";
+
+                                   // Check if this move wins the game
+                                   if (this.checkWin(currentBoard, "X")) {
+                                        this.triggerMessage({
+                                             type: "game_update",
+                                             payload: {
+                                                  board: currentBoard,
+                                                  currentPlayer: "O",
+                                                  gameState: "finished",
+                                                  winner: data.payload
+                                                       .playerAddress,
+                                             },
+                                        });
+                                        return;
+                                   }
+
+                                   // Check if it's a draw
+                                   if (
+                                        currentBoard.every(
+                                             (cell) => cell !== ""
+                                        )
+                                   ) {
+                                        this.triggerMessage({
+                                             type: "game_update",
+                                             payload: {
+                                                  board: currentBoard,
+                                                  currentPlayer: "O",
+                                                  gameState: "finished",
+                                                  winner: "draw",
+                                             },
+                                        });
+                                        return;
+                                   }
+
+                                   // Send game update
+                                   this.triggerMessage({
+                                        type: "game_update",
+                                        payload: {
+                                             board: currentBoard,
+                                             currentPlayer: "O",
+                                             gameState: "playing",
+                                        },
+                                   });
+
+                                   // Simulate opponent move after 1 second
+                                   setTimeout(() => {
+                                        // Find an empty cell for opponent
+                                        const emptyCells = currentBoard
+                                             .map((cell, index) => ({
+                                                  cell,
+                                                  index,
+                                             }))
+                                             .filter(({ cell }) => cell === "");
+
+                                        if (emptyCells.length > 0) {
+                                             const randomCell =
+                                                  emptyCells[
+                                                       Math.floor(
+                                                            Math.random() *
+                                                                 emptyCells.length
+                                                       )
+                                                  ];
+                                             currentBoard[randomCell.index] =
+                                                  "O";
+
+                                             // Check if opponent wins
+                                             if (
+                                                  this.checkWin(
+                                                       currentBoard,
+                                                       "O"
+                                                  )
+                                             ) {
+                                                  this.triggerMessage({
+                                                       type: "game_update",
+                                                       payload: {
+                                                            board: currentBoard,
+                                                            currentPlayer: "X",
+                                                            gameState:
+                                                                 "finished",
+                                                            winner: "opponent",
+                                                       },
+                                                  });
+                                                  return;
+                                             }
+
+                                             // Check if it's a draw
+                                             if (
+                                                  currentBoard.every(
+                                                       (cell) => cell !== ""
+                                                  )
+                                             ) {
+                                                  this.triggerMessage({
+                                                       type: "game_update",
+                                                       payload: {
+                                                            board: currentBoard,
+                                                            currentPlayer: "X",
+                                                            gameState:
+                                                                 "finished",
+                                                            winner: "draw",
+                                                       },
+                                                  });
+                                                  return;
+                                             }
+
+                                             // Send opponent move update
+                                             this.triggerMessage({
+                                                  type: "game_update",
+                                                  payload: {
+                                                       board: currentBoard,
+                                                       currentPlayer: "X",
+                                                       gameState: "playing",
+                                                  },
+                                             });
+                                        }
+                                   }, 1000);
+                                   break;
+                         }
+                    }
+
+                    // Helper method to check for win
+                    checkWin(board, symbol) {
+                         const winPatterns = [
+                              [0, 1, 2],
+                              [3, 4, 5],
+                              [6, 7, 8], // Rows
+                              [0, 3, 6],
+                              [1, 4, 7],
+                              [2, 5, 8], // Columns
+                              [0, 4, 8],
+                              [2, 4, 6], // Diagonals
+                         ];
+
+                         return winPatterns.some((pattern) => {
+                              return pattern.every(
+                                   (index) => board[index] === symbol
+                              );
+                         });
+                    }
+
+                    triggerMessage(message) {
+                         if (window.gameUI) {
+                              window.gameUI.handleWebSocketMessage(message);
+                         }
+                    }
+
+                    addEventListener(event, handler) {
+                         if (event === "message") {
+                              this.messageHandlers.push(handler);
+                         }
+                    }
+               }
+
+               // Initialize the demo
+               document.addEventListener("DOMContentLoaded", function () {
+                    const connectBtn =
+                         document.getElementById("connect-wallet");
+                    const walletInput =
+                         document.getElementById("wallet-address");
+                    const gameContainer =
+                         document.getElementById("game-container");
+
+                    connectBtn.addEventListener("click", function () {
+                         const walletAddress = walletInput.value.trim();
+
+                         if (!walletAddress || walletAddress.length < 10) {
+                              alert("Please enter a valid wallet address");
+                              return;
+                         }
+
+                         // Create mock WebSocket
+                         const mockWs = new MockWebSocket();
+
+                         // Initialize game UI
+                         window.gameUI = new TicTacToeUI(
+                              gameContainer,
+                              mockWs,
+                              walletAddress
+                         );
+
+                         // Connect wallet
+                         mockWs.send(
+                              JSON.stringify({
+                                   type: "connect_wallet",
+                                   payload: { playerAddress: walletAddress },
+                              })
+                         );
+
+                         // Hide wallet input
+                         document.querySelector(".wallet-info").style.display =
+                              "none";
+
+                         console.log(
+                              "Demo initialized with wallet:",
+                              walletAddress
+                         );
+                    });
+
+                    // Set a default wallet address for easy testing
+                    walletInput.value =
+                         "0x1234567890123456789012345678901234567890";
+               });
+          </script>
+
+          <style>
+               .header {
+                    background: #2d3748;
+                    color: white;
+                    padding: 20px 0;
+                    margin-bottom: 30px;
+               }
+
+               .header-content {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 0 20px;
+               }
+
+               .logo h1 {
+                    margin: 0;
+                    font-size: 1.8rem;
+               }
+
+               .wallet-info {
+                    display: flex;
+                    align-items: center;
+               }
+
+               .container {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 0 20px;
+               }
+
+               .main-content {
+                    min-height: 80vh;
+               }
+
+               body {
+                    margin: 0;
+                    padding: 0;
+                    background: #f7fafc;
+                    font-family: "Inter", sans-serif;
+               }
+          </style>
+     </body>
+</html>
